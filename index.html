@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="cs" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence zásob materiálu (účtová skupina 11) - Interaktivní test</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#131e32',
+                            950: '#090d16',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090d16;
+            color: #f1f5f9;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Printable styles */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-card {
+                border: 1px solid #cbd5e1 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                box-shadow: none !important;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            th, td {
+                border: 1px solid #94a3b8 !important;
+                padding: 6px 8px;
+                font-size: 11px;
+            }
+            th {
+                background-color: #f1f5f9 !important;
+                color: #0f172a !important;
+            }
+        }
+
+        .print-only {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white">
+
+    <!-- NO-PRINT CONTAINER FOR INTERACTIVE APPLICATION -->
+    <div class="no-print flex-grow flex flex-col">
+        
+        <!-- HEADER -->
+        <header class="bg-slate-900/90 backdrop-blur border-b border-slate-800 sticky top-0 z-30 px-4 py-3 shadow-md">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+                <div class="flex items-center space-x-3 w-full md:w-auto justify-between md:justify-start">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-sky-500/10 border border-sky-500/30 p-2 rounded-xl text-sky-400">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-sky-400 uppercase tracking-wider block">Účetnictví 3. ročník OA</span>
+                            <h1 class="text-lg md:text-xl font-bold text-slate-100 leading-tight">Evidence zásob materiálu (účtová skupina 11)</h1>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-3 w-full md:w-auto justify-end">
+                    <!-- Grading Scale Toggle -->
+                    <button id="btnGradingModal" onclick="toggleGradingModal()" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition border border-slate-700">
+                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Stupnice OA</span>
+                    </button>
+
+                    <!-- Sound Toggle Button -->
+                    <button id="btnSoundToggle" onclick="toggleSound()" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition border border-slate-700">
+                        <svg id="iconSoundOn" class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                        </svg>
+                        <svg id="iconSoundOff" class="w-4 h-4 text-slate-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+                        </svg>
+                        <span id="txtSound">Zvuk Zap</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="max-w-7xl mx-auto w-full px-4 py-6 flex-grow flex flex-col gap-6">
+
+            <!-- DASHBOARD STATS -->
+            <section class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                <!-- Stat 1 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+                    <span class="text-xs font-medium text-slate-400">Zodpovězeno</span>
+                    <div class="mt-2 flex items-baseline justify-between">
+                        <span id="statAnswered" class="text-2xl md:text-3xl font-bold text-slate-100">0 / 40</span>
+                        <span id="statAnsweredPct" class="text-xs font-semibold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">0 %</span>
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+                    <span class="text-xs font-medium text-slate-400">Úspěšnost</span>
+                    <div class="mt-2 flex items-baseline justify-between">
+                        <span id="statSuccess" class="text-2xl md:text-3xl font-bold text-emerald-400">0.0 %</span>
+                        <span id="statCorrectCount" class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">0 správně</span>
+                    </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+                    <span class="text-xs font-medium text-slate-400">Předběžná známka</span>
+                    <div class="mt-2 flex items-baseline justify-between">
+                        <span id="statGrade" class="text-2xl md:text-3xl font-bold text-amber-400">5</span>
+                        <span id="statGradeLabel" class="text-xs font-semibold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">Nedostatečný</span>
+                    </div>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+                    <span class="text-xs font-medium text-slate-400">Celkový pokrok</span>
+                    <div class="mt-2">
+                        <div class="flex justify-between text-xs font-semibold mb-1 text-slate-300">
+                            <span>Dokončení</span>
+                            <span id="statProgressPct">0 %</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                            <div id="progressBar" class="bg-gradient-to-r from-sky-500 to-emerald-400 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUESTION MAP (GRID) -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                        </svg>
+                        Mapa otázek (1 – 40)
+                    </h2>
+                    <div class="flex items-center space-x-3 text-xs text-slate-400">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-700 inline-block"></span> Nezodpovězeno</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Správně</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Chybně</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-500 ring-2 ring-sky-300 inline-block"></span> Aktivní</span>
+                    </div>
+                </div>
+
+                <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-20 gap-2">
+                    <!-- Dynamic Grid Buttons generated by JS -->
+                </div>
+            </section>
+
+            <!-- QUESTION CARD -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 md:p-6 shadow-md flex flex-col justify-between flex-grow">
+                <div>
+                    <!-- Question Header Info -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800">
+                        <div class="flex items-center space-x-2">
+                            <span id="lblCategory" class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                                Kategorie
+                            </span>
+                            <span id="lblQuestionNum" class="text-xs font-semibold text-slate-400">
+                                Otázka 1 z 40
+                            </span>
+                        </div>
+                        <div class="text-xs text-slate-500 font-medium">
+                            Klávesy <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-300">A</kbd>, <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-300">B</kbd>, <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-300">C</kbd>, <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-300">D</kbd> / Šipky
+                        </div>
+                    </div>
+
+                    <!-- Question Stem -->
+                    <h3 id="lblQuestionStem" class="text-base md:text-lg font-semibold text-slate-100 mb-6 leading-relaxed">
+                        Načítání otázky...
+                    </h3>
+
+                    <!-- Options Grid -->
+                    <div id="optionsContainer" class="grid grid-cols-1 gap-3">
+                        <!-- Dynamic Options generated by JS -->
+                    </div>
+
+                    <!-- Instant Feedback Box -->
+                    <div id="feedbackBox" class="mt-6 p-4 rounded-xl border hidden transition-all duration-300">
+                        <div class="flex items-start gap-3">
+                            <div id="feedbackIcon" class="p-1.5 rounded-lg flex-shrink-0 mt-0.5"></div>
+                            <div class="flex-grow">
+                                <h4 id="feedbackTitle" class="text-sm font-bold mb-1"></h4>
+                                <p id="feedbackExplanation" class="text-xs md:text-sm text-slate-300 mb-2 leading-relaxed"></p>
+                                <div class="bg-slate-950/60 p-3 rounded-lg border border-slate-800">
+                                    <span class="text-xs font-bold text-sky-400 block mb-0.5">Přesná citace z výukového materiálu:</span>
+                                    <p id="feedbackCitation" class="text-xs italic text-slate-300 leading-normal"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Bar inside Question Card -->
+                <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                    <button id="btnPrev" onclick="navigateQuestion(-1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Předchozí
+                    </button>
+                    <span id="lblNavCounter" class="text-xs text-slate-400 font-medium">1 / 40</span>
+                    <button id="btnNext" onclick="navigateQuestion(1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+                        Další
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- CONTROL BAR -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="restartTest()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition flex items-center gap-1.5 border border-slate-700">
+                        <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        Restartovat test
+                    </button>
+
+                    <button onclick="shuffleQuestions()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition flex items-center gap-1.5 border border-slate-700">
+                        <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        Proházet otázky
+                    </button>
+
+                    <button id="btnFilterErrors" onclick="toggleFilterErrors()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition flex items-center gap-1.5 border border-slate-700">
+                        <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span id="txtFilterErrors">Filtr chyb (0)</span>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition flex items-center gap-1.5 border border-slate-700">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        Vytisknout protokol
+                    </button>
+
+                    <button onclick="finishTest()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-white text-xs font-bold transition shadow-md shadow-sky-500/20 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Vyhodnotit test
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-slate-900/60 border-t border-slate-800/80 py-3 text-center text-xs text-slate-500">
+            <div class="max-w-7xl mx-auto px-4">
+                Účetnictví 3. ročník OA – Evidence zásob materiálu (účtová skupina 11) • 40 otázek s citacemi • Rozložení odpovědí: 10× A, 10× B, 10× C, 10× D
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- MODAL: GRADING SCALE -->
+    <div id="modalGrading" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <button onclick="toggleGradingModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h3 class="text-base font-bold text-slate-100 mb-3 flex items-center gap-2">
+                <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Klasifikační stupnice Obchodní akademie
+            </h3>
+            <p class="text-xs text-slate-400 mb-4">Hodnocení se počítá jako procentní podíl správně zodpovězených otázek z celkového počtu 40 otázek.</p>
+            
+            <div class="space-y-2 text-xs">
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">
+                    <span class="font-bold">1 – Výborný</span>
+                    <span class="font-semibold">90 % – 100 % (36–40 bodů)</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-300">
+                    <span class="font-bold">2 – Chvalitebný</span>
+                    <span class="font-semibold">75 % – 89 % (30–35 bodů)</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-300">
+                    <span class="font-bold">3 – Dobrý</span>
+                    <span class="font-semibold">60 % – 74 % (24–29 bodů)</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300">
+                    <span class="font-bold">4 – Dostatečný</span>
+                    <span class="font-semibold">45 % – 59 % (18–23 bodů)</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300">
+                    <span class="font-bold">5 – Nedostatečný</span>
+                    <span class="font-semibold">&lt; 45 % (0–17 bodů)</span>
+                </div>
+            </div>
+
+            <button onclick="toggleGradingModal()" class="w-full mt-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
+                Zavřít
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: TEST EVALUATION SUMMARY -->
+    <div id="modalEvaluation" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative text-center">
+            <div id="evalIcon" class="w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4"></div>
+            
+            <h3 id="evalTitle" class="text-xl font-bold text-slate-100 mb-1">Výsledky testu</h3>
+            <p id="evalSubtitle" class="text-xs text-slate-400 mb-6"></p>
+
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                    <span class="text-xs text-slate-400 block">Získané body</span>
+                    <span id="evalScore" class="text-lg font-bold text-slate-100">0 / 40</span>
+                </div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                    <span class="text-xs text-slate-400 block">Úspěšnost</span>
+                    <span id="evalPct" class="text-lg font-bold text-sky-400">0 %</span>
+                </div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                    <span class="text-xs text-slate-400 block">Známka</span>
+                    <span id="evalGrade" class="text-lg font-bold text-amber-400">5</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="closeEvaluationModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
+                    Prohlédnout odpovědi
+                </button>
+                <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                    Vytisknout protokol
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- PRINT PROTOCOL VIEW (VISIBLE ONLY WHEN PRINTING) -->
+    <div class="print-only p-8 max-w-4xl mx-auto text-black bg-white">
+        <!-- Header -->
+        <div class="border-b-2 border-black pb-4 mb-6 flex justify-between items-start">
+            <div>
+                <h1 class="text-xl font-bold uppercase tracking-wide">Výsledkový protokol testu</h1>
+                <h2 class="text-sm font-semibold text-gray-700">Předmět: Účetnictví 3. ročník OA</h2>
+                <h3 class="text-xs text-gray-600">Téma: Evidence zásob materiálu (účtová skupina 11)</h3>
+            </div>
+            <div class="text-right text-xs">
+                <p><strong>Datum:</strong> <span id="printDate"></span></p>
+                <p><strong>Škola:</strong> Obchodní akademie</p>
+            </div>
+        </div>
+
+        <!-- Student Info Box -->
+        <div class="grid grid-cols-2 gap-4 mb-6 p-3 border border-gray-400 rounded text-xs bg-gray-50">
+            <div>
+                <p><strong>Jméno a příjmení žáka:</strong> <span id="printStudentName" class="border-b border-black font-semibold">_______________________</span></p>
+            </div>
+            <div>
+                <p><strong>Třída:</strong> <span id="printStudentClass" class="border-b border-black font-semibold">3.OA</span></p>
+            </div>
+        </div>
+
+        <!-- Summary Stats Box -->
+        <div class="grid grid-cols-3 gap-4 mb-6 p-4 border-2 border-black rounded text-center bg-gray-100">
+            <div>
+                <span class="text-xs uppercase block font-bold text-gray-600">Celkový počet bodů</span>
+                <span id="printTotalScore" class="text-xl font-bold">0 / 40</span>
+            </div>
+            <div>
+                <span class="text-xs uppercase block font-bold text-gray-600">Procentuální úspěšnost</span>
+                <span id="printSuccessPct" class="text-xl font-bold">0.0 %</span>
+            </div>
+            <div>
+                <span class="text-xs uppercase block font-bold text-gray-600">Výsledná známka</span>
+                <span id="printFinalGrade" class="text-2xl font-bold">5</span>
+            </div>
+        </div>
+
+        <!-- Detailed Results Table -->
+        <h4 class="text-xs font-bold uppercase mb-2">Podrobný přehled odpovědí:</h4>
+        <table class="w-full text-left mb-8">
+            <thead>
+                <tr>
+                    <th class="w-8">#</th>
+                    <th>Téma / Kategorie</th>
+                    <th>Vaše odpověď</th>
+                    <th>Správná odpověď</th>
+                    <th class="w-16 text-center">Výsledek</th>
+                </tr>
+            </thead>
+            <tbody id="printTableBody">
+                <!-- JS populated -->
+            </tbody>
+        </table>
+
+        <!-- Signatures Footer -->
+        <div class="mt-12 pt-8 border-t border-gray-400 grid grid-cols-2 gap-12 text-xs">
+            <div class="text-center">
+                <div class="border-b border-black mb-1 h-8"></div>
+                <p>Podpis žáka</p>
+            </div>
+            <div class="text-center">
+                <div class="border-b border-black mb-1 h-8"></div>
+                <p>Podpis vyučujícího</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC & DATABASE -->
+    <script>
+        // --- COMPLETE 40-QUESTION DATABASE WITH RANDOMIZED CORRECT ANSWERS (EXACTLY 10xA, 10xB, 10xC, 10xD) ---
+        // Updated & Verified against: 4_evidence zásob materiálu - ok.docx
+        const rawQuestions = [
+            {
+                "id": 1,
+                "category": "Materiál - Definice a zařazení",
+                "stem": "Do které účtové skupiny a majetkové složky podniku se podle účetních předpisů zařazují zásoby materiálu?",
+                "options": [
+                    "Účtová skupina 01 – Jedná se o dlouhodobý nehmotný majetek, který slouží několik let.",
+                    "Účtová skupina 22 – Jedná se o krátkodobý finanční majetek uložený na bankovních účtech.",
+                    "Účtová skupina 11 – Jedná se o oběžný majetek podniku, který se postupně spotřebovává.",
+                    "Účtová skupina 02 – Jedná se o dlouhodobý hmotný majetek, který podléhá ročním odpisům."
+                ],
+                "correct": 2, // C
+                "explanation": "Materiál patří do účtové skupiny 11 a tvoří součást oběžného majetku podniku.",
+                "citation": "Materiál (účtová skupina 11) - Součást aktiv (majetku) podniku – oběžný majetek"
+            },
+            {
+                "id": 2,
+                "category": "Členění materiálu - Suroviny",
+                "stem": "Která z následujících charakteristik přesně odpovídá surovinám a základnímu materiálu?",
+                "options": [
+                    "Tvoří přímo podstatu vyráběného produktu (například dřevo, látka, kůže či pšeničná mouka).",
+                    "Netvoří podstatu výrobku, ale pouze upravují jeho vlastnosti (například lak, barvy či mořidlo).",
+                    "Slouží výhradně jako obalový materiál pro přepravu zboží (například dřevěné vratné palety a bedny).",
+                    "Zajišťují plynulý provoz celé firmy (například čistící prostředky, mazadla či kancelářský papír)."
+                ],
+                "correct": 0, // A
+                "explanation": "Suroviny a základní materiál tvoří hmotnou podstatu hotového výrobku.",
+                "citation": "Suroviny a základní materiál – tvoří podstatu výrobku (dřevo, látka, kůže, mouka …)"
+            },
+            {
+                "id": 3,
+                "category": "Členění materiálu - Pomocné látky",
+                "stem": "Jakou funkci plní v procesu výroby pomocné látky a které konkrétní položky sem zařazujeme?",
+                "options": [
+                    "Tvoří hlavní hmotnou podstatu hotového výrobku (např. kůže při výrobě obuvi či mouka v pekárně).",
+                    "Představují samostatné konstrukční součástky určené k výměně opotřebovaných dílů strojů.",
+                    "Slouží výhradně k pohonu a údržbě strojního zařízení (např. motorová nafta, mazadla a olej).",
+                    "Netvoří hmotnou podstatu výrobku, ale pouze dotvářejí jeho vlastnosti (např. ochranné laky či barvy)."
+                ],
+                "correct": 3, // D
+                "explanation": "Pomocné látky netvoří podstatu výrobku, ale dodávají mu požadované vlastnosti (např. lak, barvy).",
+                "citation": "Pomocné látky – netvoří podstatu výrobku, ale jeho vlastnosti (lak, barvy …)"
+            },
+            {
+                "id": 4,
+                "category": "Členění materiálu - Provozovací látky",
+                "stem": "Které položky zařazujeme mezi provozovací látky a jaký je jejich hlavní účel v podniku?",
+                "options": [
+                    "Tvoří základní konstrukční podstatu finálního výrobku (např. dřevo pro nábytek či látka pro oděvy).",
+                    "Zajišťují provoz podniku a jeho zařízení (např. mazadla, čistící prostředky, PHM, kancelářský materiál).",
+                    "Slouží jako náhradní součástky určené výhradně pro opravy dlouhodobého hmotného majetku firmy.",
+                    "Představují předměty vyrobené vlastní činností určené k přímému prodeji externím zákazníkům."
+                ],
+                "correct": 1, // B
+                "explanation": "Provozovací látky slouží k zajištění chodu podniku (mazadla, čistící potřeby, kancelářský materiál, PHM).",
+                "citation": "Provozovací látky – zajišťují provoz podniku (mazadla, čistící prostředky, kancelářský materiál, pohonné hmoty …)"
+            },
+            {
+                "id": 5,
+                "category": "Členění materiálu - Drobné movité věci",
+                "stem": "Za co se považují movité věci s dobou použitelnosti do 1 roku bez ohledu na výši jejich ocenění?",
+                "options": [
+                    "Považují se za dlouhodobý hmotný majetek účtovaný v účtové skupině 02 s povinností odpisování.",
+                    "Považují se za materiál (např. pracovní oděvy, ochranné rukavice, nářadí s krátkou životností).",
+                    "Považují se za zboží na skladě a účtují se v účtové skupině 13 s určením pro další prodej.",
+                    "Považují se za dlouhodobý nehmotný majetek účtovaný v účtové skupině 01 pod položkou ostatní práva."
+                ],
+                "correct": 1, // B
+                "explanation": "Věci movité s dobou použitelnosti do 1 roku se považují za materiál bez ohledu na výši ocenění.",
+                "citation": "Další věci movité s dobou použitelnosti do 1 roku a bez ohledu na výši ocenění (např. pracovní rukavice, pracovní oděvy, nářadí …)"
+            },
+            {
+                "id": 6,
+                "category": "Drobný hmotný majetek v zásobách",
+                "stem": "Jaké jsou podmínky pro zařazení majetku do kategorie Drobný hmotný majetek v rámci materiálu?",
+                "options": [
+                    "Doba použitelnosti je přesně 12 měsíců a ocenění musí být stanoveno znaleckým posudkem znalce.",
+                    "Doba použitelnosti přesahuje 5 let a ocenění je libovolné na základě rozhodnutí auditora podniku.",
+                    "Doba použitelnosti je kratší než 1 rok a ocenění přesahuje zákonný limit stanovený na 100 000,- Kč.",
+                    "Doba použitelnosti přesahuje 1 rok a ocenění nedosahuje limitu stanoveného ÚJ (obvykle 80 000,- Kč)."
+                ],
+                "correct": 3, // D
+                "explanation": "Drobný hmotný majetek má dobu použitelnosti > 1 rok, ale ocenění do limitu pro DHM (obvykle 80 000 Kč).",
+                "citation": "Drobný hmotný majetek – doba použitelnosti > 1 rok, ocenění do limitu pro zařazení majetku do DHM, stanovený účetní jednotkou (obvykle 80 000,- Kč podle zákona o DzP)"
+            },
+            {
+                "id": 7,
+                "category": "Pořizovací cena nakupovaných zásob",
+                "stem": "Z jakých složek se skládá Pořizovací cena (PC) při pořízení nakupovaných zásob materiálu?",
+                "options": [
+                    "Skládá se z ceny pořízení majetku a vedlejších pořizovacích nákladů (přepravné, clo, provize, pojistné).",
+                    "Skládá se z reprodukční ceny stanovené nezávislým soudním znalcem ke dni převzetí do skladu podniku.",
+                    "Skládá se pouze ze sjednané fakturované ceny pořízení bez započtení jakýchkoliv přepravních nákladů.",
+                    "Skládá se výhradně z přímých materiálových nákladů a mzdových nákladů výrobních dělníků podniku."
+                ],
+                "correct": 0, // A
+                "explanation": "Pořizovací cena nakupovaných zásob = cena pořízení + vedlejší pořizovací náklady.",
+                "citation": "Pořizovací cena / U nakupovaných zásob / Cena pořízení + vedlejší pořizovací náklady (přepravné, clo, provize, pojistné …)"
+            },
+            {
+                "id": 8,
+                "category": "Vlastní náklady výroby zásob",
+                "stem": "Jakým způsobem se oceňují zásoby materiálu, které jsou výsledkem vlastní činnosti (výroby) podniku?",
+                "options": [
+                    "Oceňují se pouze v přímých materiálových nákladech bez započtení osobních nákladů a režie.",
+                    "Oceňují se v reprodukčních cenách stanovených na základě aktuálních ceníků konkurence na trhu.",
+                    "Oceňují se na úrovni vlastních nákladů výroby, které zahrnují přímé náklady a nepřímé náklady.",
+                    "Oceňují se v pořizovacích cenách zvýšených o provize externím dodavatelům a dovozní clo."
+                ],
+                "correct": 2, // C
+                "explanation": "Zásoby z vlastní činnosti se oceňují vlastními náklady výroby (přímé + nepřímé náklady).",
+                "citation": "Vlastní náklady výroby / U zásob, které jsou výsledkem vlastní činnosti (výroby) / Přímé náklady + nepřímé náklady"
+            },
+            {
+                "id": 9,
+                "category": "Přímé náklady vlastních zásob",
+                "stem": "Které položky patří mezi přímé náklady při oceňování materiálu vyrobeného vlastní činností?",
+                "options": [
+                    "Provozní provize obchodním zástupcům, clo při dovozu ze zahraničí a pojištění zásilek při přepravě.",
+                    "Odpisy výrobní haly, osvětlení a vytápění haly, mzdy mistrů a náklady na opravu a údržbu strojů.",
+                    "Smluvní pokuty, úroky z úvěrů, náklady na propagaci a výdaje na pojištění budov podniku.",
+                    "Materiál, mzdy výrobních dělníků, technologická elektřina pro pohon strojů, plyn, ZP a SP dělníků."
+                ],
+                "correct": 3, // D
+                "explanation": "Přímé náklady tvoří spotřeba materiálu, mzdy dělníků, technologické energie a odvedené ZP a SP dělníků.",
+                "citation": "Přímé náklady (materiál, mzdy výrobních dělníků, technologická elektřina pro pohon strojů, plyn při pečení v pekárně, ZP a SP dělníků …)"
+            },
+            {
+                "id": 10,
+                "category": "Nepřímé náklady vlastních zásob",
+                "stem": "Které výdaje řadíme mezi nepřímé náklady při výrobě?",
+                "options": [
+                    "Spotřeba základní suroviny na jednotku výkonu, úkolová mzda dělníka a technologický plyn.",
+                    "Fakturovaná cena od externího dodavatele, dovozní clo, provize zprostředkovateli a dopravné.",
+                    "Odpisy výrobní haly, osvětlení a vytápění haly, mzdy mistrů, náklady na opravu a údržbu strojů.",
+                    "Odpad vzniklý při stříhání látky, odpařování kapalin, rozprach sypkých hmot a sesychání."
+                ],
+                "correct": 2, // C
+                "explanation": "Nepřímé náklady souvisí s výrobou jako celkem (odpisy haly, vytápění, mzdy mistrů, opravy).",
+                "citation": "Nepřímé náklady (odpisy výrobní haly, strojů, osvětlení a vytápění výrobní haly, mzdy mistrů, náklady na opravu a údržbu strojů …)"
+            },
+            {
+                "id": 11,
+                "category": "Oceňování při výdeji ze skladu",
+                "stem": "Kdy lze při výdeji materiálu ze skladu použít k ocenění jeho skutečnou pořizovací cenu?",
+                "options": [
+                    "Použije se tehdy, pokud je dodavatel materiálu registrovaným plátcem DPH v jiném státě EU.",
+                    "Použije se tehdy, pokud přesně víme, ze kterého konkrétního přírůstku zásob došlo k výdeji.",
+                    "Použije se tehdy, pokud je celková hodnota zásob na skladě nižší než roční limit podniku.",
+                    "Použije se tehdy, pokud je materiál vyskladněn na základě rozhodnutí inventarizační komise."
+                ],
+                "correct": 1, // B
+                "explanation": "Pořizovací cenu lze použít při výdeji, pokud bezpečně víme, ze kterého konkrétního nákupu/přírůstku výdej pochází.",
+                "citation": "Pořizovací cena – pokud víme, ze kterého přírůstku zásob materiálu došlo k výdeji"
+            },
+            {
+                "id": 12,
+                "category": "Vážený aritmetický průměr proměnlivý",
+                "stem": "Kdy počítáme vážený aritmetický průměr proměnlivý při výdeji materiálu ze skladu do výroby?",
+                "options": [
+                    "Počítá se po každém novém přírůstku materiálu na skladě jako podíl celkové ceny a celkového množství.",
+                    "Počítá se výhradně jednou za kalendářní měsíc jako podíl počátečního stavu a konečného stavu zásoby.",
+                    "Počítá se pouze na konci účetního období z cen nejstarších nákupů do výše stanoveného normativu.",
+                    "Počítá se jako prostý průměr ze všech nákupních cen bez ohledu na nakoupené množství materiálu."
+                ],
+                "correct": 0, // A
+                "explanation": "Proměnlivý vážený průměr se přepočítává po každém novém přírůstku materiálu na skladě.",
+                "citation": "Vážený průměr proměnlivý … po každém novém přírůstku materiálu se počítá i nový průměr: (materiál na skladě v Kč + poslední přírůstek v Kč) / (materiál na skladě v množství + poslední přírůstek v množství)"
+            },
+            {
+                "id": 13,
+                "category": "Vážený aritmetický průměr periodický",
+                "stem": "Jaké období a jaký vzorec se používá při výpočtu Váženého aritmetického průměru periodického?",
+                "options": [
+                    "Počítá se po každém novém přírůstku materiálu jako (KS v Kč + poslední nákup) / (KS v množ. + nákup).",
+                    "Počítá se výhradně jednou za kalendářní rok jako součet všech dodavatelských faktur dělený počtem dní.",
+                    "Počítá se jako prostý průměr z nejvyšší a nejnižší nákupní ceny dosažené v průběhu účetního období.",
+                    "Počítá se za určité období (nejdéle 1 měsíc) jako (PS v Kč + přírůstky v Kč) / (PS v množ. + přírůstky v množ.)."
+                ],
+                "correct": 3, // D
+                "explanation": "Periodický vážený průměr se nepočítá po každém nákupu, ale za určité období (max 1 měsíc).",
+                "citation": "Vážený průměr periodický / Nepočítá se po každém přírůstku zásob materiálu / Počítá se za určité období <= 1 měsíc: (materiál na skladě v Kč na počátku období + přírůstek za období v Kč) / (množství materiálu na skladě na počátku období + přírůstky v množství za období)"
+            },
+            {
+                "id": 14,
+                "category": "Metoda FIFO",
+                "stem": "Na jakém principu funguje oceňování výdeje materiálu ze skladu metodou FIFO (First In, First Out)?",
+                "options": [
+                    "Materiál se vydává v průměrných cenách vypočtených ke dni fyzické inventarizace zásob na konci roku.",
+                    "Materiál se vydává v reprodukčních pořizovacích cenách stanovených podle aktuální nabídky dodavatelů.",
+                    "Materiál se vydává postupně od nejstarší zásoby k novější a oceňuje se pořizovací cenou nejstarší zásoby.",
+                    "Materiál se vydává postupně od nejnovější zásoby k nejstarší a oceňuje se pořizovací cenou nejnovější zásoby."
+                ],
+                "correct": 2, // C
+                "explanation": "Metoda FIFO oceňuje vyskladněný materiál pořizovací cenou nejstarších dosud nevydaných zásob.",
+                "citation": "Ocenění metodou FIFO (First In, First Out) / Materiál se vydává ze skladu postupně od nejstarší zásoby k novější / Materiál, vydaný ze skladu, se oceňuje PC nejstarší zásoby"
+            },
+            {
+                "id": 15,
+                "category": "Analytická evidence na účtu 112",
+                "stem": "Jakým způsobem se analyticky rozděluje Pořizovací cena materiálu na syntetickém účtu 112 – Materiál na skladě?",
+                "options": [
+                    "Rozděluje se na Počáteční stav materiálu (např. 112.100) a Konečný stav materiálu (např. 112.200).",
+                    "Rozděluje se na Nakupovaný materiál ze ČR (např. 112.100) a Dovoz materiálu z ciziny (např. 112.200).",
+                    "Rozděluje se na Spotřebovaný materiál (např. 112.100) a Prodaný materiál odběratelům (např. 112.200).",
+                    "Rozděluje se na Cenu pořízení (např. 112.100) a Vedlejší pořizovací náklady (např. 112.200)."
+                ],
+                "correct": 3, // D
+                "explanation": "Analytická evidence na účtu 112 rozděluje PC na cenu pořízení (112.100) a vedlejší pořizovací náklady (112.200).",
+                "citation": "Analytická evidence materiálu / Materiál je evidován v pořizovacích cenách na syntetickém účtu 112 – Materiál na skladě / PC se rozděluje na: Cenu pořízení … 112.100 Materiál na skladě – cena pořízení, Vedlejší pořizovací náklady … 112.200 Materiál na skladě – vedlejší pořizovací náklady"
+            },
+            {
+                "id": 16,
+                "category": "Analytická evidence na účtu 501",
+                "stem": "Jakým způsobem lze analyticky členit účet 501 – Spotřeba materiálu z hlediska pořizovací ceny?",
+                "options": [
+                    "Člení se na 501.100 Spotřeba v tuzemsku a 501.200 Spotřeba v zahraničních odštěpných závodech.",
+                    "Člení se na 501.100 Spotřeba základních surovin a 501.200 Spotřeba drobného hmotného majetku.",
+                    "Člení se na 501.100 Spotřeba – cena pořízení a 501.200 Spotřeba – vedlejší pořizovací náklady.",
+                    "Člení se na 501.100 Spotřeba materiálu způsobem A a 501.200 Spotřeba materiálu způsobem B."
+                ],
+                "correct": 2, // C
+                "explanation": "Účet 501 lze analyticky členit na spotřebu v ceně pořízení a spotřebu vedlejších pořizovacích nákladů.",
+                "citation": "Účet 501 – spotřeba materiálu lze také analyticky členit: 501.100 Spotřeba materiálu – cena pořízení, 501.200 Spotřeba materiálu – vedlejší pořizovací náklady"
+            },
+            {
+                "id": 17,
+                "category": "Skladové karty a hmotná odpovědnost",
+                "stem": "Kde a podle jakých hledisek se vedou Skladní karty zásob materiálu a jaká odpovědnost se k nim váže?",
+                "options": [
+                    "V účtárně podle jednotlivých dodavatelů, přičemž hmotnou odpovědnost nese výhradně hlavní účetní.",
+                    "Ve skladu podle druhů, skladů a skladníků, kteří mají hmotnou odpovědnost za zásoby materiálu.",
+                    "V sekretariátu podle datumů vystavení faktur, přičemž odpovědnost nese statutární orgán firmy.",
+                    "V expedici podle odběratelských objednávek, přičemž odpovědnost nesou všichni pracovníci obchodu."
+                ],
+                "correct": 1, // B
+                "explanation": "Skladní karty se vedou ve skladu podle druhů materiálu, skladů a skladníků s hmotnou odpovědností.",
+                "citation": "Ve skladu materiálu / Skladní karty zásob materiálu – podle druhů materiálu, skladů, skladníků (mají hmotnou odpovědnost za zásoby materiálu ve skladu)"
+            },
+            {
+                "id": 18,
+                "category": "Pořízení bezplatným nabytím",
+                "stem": "Jak se oceňuje materiál nabytý bezplatně (např. darováním) a jak se tato hodnota stanovuje?",
+                "options": [
+                    "Oceňuje se reprodukční PC stanovenou odborným odhadem nebo posudkem soudního znalce.",
+                    "Oceňuje se v pořizovací ceně stanovené na základě poslední přijaté faktury od dodavatele.",
+                    "Oceňuje se ve vlastních nákladech výroby vypočtených podle kalkulačního vzorce podniku.",
+                    "Oceňuje se v nulové hodnotě a zaznamenává se pouze na podrozvahových účtech podniku."
+                ],
+                "correct": 0, // A
+                "explanation": "Bezplatně nabytý materiál se oceňuje reprodukční pořizovací cenou (odborný odhad nebo znalec).",
+                "citation": "Bezplatným nabytím / Např. darováním (výjimečný případ) / Oceňuje se reprodukční PC (stanoví účetní jednotka) / Vlastní odborný odhad … Odhad soudního znalce"
+            },
+            {
+                "id": 19,
+                "category": "Podstata způsobu A evidence",
+                "stem": "Jaký je hlavní princip účtování nakupovaných zásob materiálu při použití evidence způsobu A?",
+                "options": [
+                    "Nákupy se účtují přímo do nákladů (třída 5) a majetkové účty (třída 1) se během roku nepoužívají.",
+                    "Nákupy se účtují na výnosové účty (třída 6) a do nákladů se převádí až na základě fyzické inventury.",
+                    "Nákupy se účtují na kapitálové účty (třída 4) a v rozvaze se vykazují jako součást vlastního jmění.",
+                    "Nákupy se účtují na majetkové účty (třída 1) a do nákladů (třída 5) se dostávají až při spotřebě."
+                ],
+                "correct": 3, // D
+                "explanation": "U způsobu A se nákupy účtují na majetkové účty třídy 1 a do nákladů účtové třídy 5 jdou až při výdeji do spotřeby.",
+                "citation": "Evidence materiálu – způsob A / Nakupované zásoby materiálu se účtují na majetkové účty (třída 1) / Do nákladů se zásoby materiálu účtují až při jejich spotřebě (třída 5)"
+            },
+            {
+                "id": 20,
+                "category": "Způsob A - Faktura a příjemka",
+                "stem": "Jaké účetní zápisy se použijí pro přijatou fakturu za nákup materiálu a pro jeho převzetí na sklad (způsob A)?",
+                "options": [
+                    "Faktura přijatá: 111 / 221 (a DPH 343 / 221); Převzetí materiálu na sklad podle příjemky: 648 / 111.",
+                    "Faktura přijatá: 501 / 321 (a DPH 343 / 321); Převzetí materiálu na sklad podle příjemky: 112 / 501.",
+                    "Faktura přijatá: 111 / 321 (a DPH 343 / 321); Převzetí materiálu na sklad podle příjemky: 112 / 111.",
+                    "Faktura přijatá: 112 / 321 (a DPH 343 / 321); Převzetí materiálu na sklad podle příjemky: 501 / 112."
+                ],
+                "correct": 2, // C
+                "explanation": "Faktura za nákup materiálu se účtuje 111/321 (+ DPH 343/321). Příjemka do skladu se účtuje 112/111.",
+                "citation": "Příklady základních účetních případů / FAP za nákup materiálu (plátce DPH) 111 / 321, 343 / 321 / Převzetí materiálu do skladu 112 / 111"
+            },
+            {
+                "id": 21,
+                "category": "Způsob A - Záloha a vedlejší náklady",
+                "stem": "Jak se v účetnictví způsobem A zachytí poskytnutá záloha na materiál a vedlejší pořizovací náklady?",
+                "options": [
+                    "Poskytnutá záloha: 321 / 151 (211); Vedlejší pořizovací náklady (např. přepravné): 501 / 321 (211).",
+                    "Poskytnutá záloha: 151 / 221 (211); Vedlejší pořizovací náklady (např. přepravné): 111 / 321 (211).",
+                    "Poskytnutá záloha: 112 / 221 (211); Vedlejší pořizovací náklady (např. přepravné): 518 / 321 (211).",
+                    "Poskytnutá záloha: 052 / 221 (211); Vedlejší pořizovací náklady (např. přepravné): 648 / 321 (211)."
+                ],
+                "correct": 1, // B
+                "explanation": "Záloha na materiál se účtuje 151/221 (211). Vedlejší pořizovací náklady vstupují na pořízení: 111/321 (211).",
+                "citation": "Poskytnuté zálohy na nákup materiálu 151 / 221 (211) / Vedlejší pořizovací náklady při nákupu materiálu 111 / 321 (211)"
+            },
+            {
+                "id": 22,
+                "category": "Způsob A - Úhrada faktury a výdej",
+                "stem": "Jakým souvztažným účetním zápisem se účtuje úhrada dodavatelské faktury a výdej materiálu do výroby (způsob A)?",
+                "options": [
+                    "Úhrada FAP: 221 / 321; Výdej materiálu ze skladu do výroby na základě výdejky: 112 / 501.",
+                    "Úhrada FAP: 321 / 111; Výdej materiálu ze skladu do výroby na základě výdejky: 542 / 112.",
+                    "Úhrada FAP: 501 / 221; Výdej materiálu ze skladu do výroby na základě výdejky: 601 / 112.",
+                    "Úhrada FAP: 321 / 221; Výdej materiálu ze skladu do výroby na základě výdejky: 501 / 112."
+                ],
+                "correct": 3, // D
+                "explanation": "Úhrada dodavatelské faktury z účtu = 321/221. Výdej materiálu do výroby podle výdejky = 501/112.",
+                "citation": "Úhrada FAP 321 / 221 / Výdej materiálu ze skladu do výroby 501 / 112"
+            },
+            {
+                "id": 23,
+                "category": "Vnitropodnikové přepravné",
+                "stem": "Jak postupujeme při účtování, pokud si podnik přepravil materiál od dodavatele vlastními dopravními prostředky?",
+                "options": [
+                    "Přeprava je vnitropodnikovou službou, tvoří součást PC materiálu a účtuje se na zápis 111 / 586.",
+                    "Přeprava se účtuje přímo do provozních nákladů na účet 518 – Ostatní služby souvztažně s 221.",
+                    "Přeprava se nesmí zahrnout do pořizovací ceny materiálu a účtuje se na účet 548 – Ostatní náklady.",
+                    "Přeprava se účtuje jako aktivace dlouhodobého hmotného majetku na vrub účtu 042 a ve prospěch 588."
+                ],
+                "correct": 0, // A
+                "explanation": "Vlastní doprava materiálu je vnitropodniková služba (součást PC) a účtuje se 111/586 (Aktivace vnitropodnikových služeb).",
+                "citation": "Vnitropodnikové přepravné / Podnik si přepravil materiál od dodavatele sám – vnitropodniková služba / Součást pořizovací ceny materiálu / Účtování … 111 / 586 (aktivace vnitropodnikových služeb)"
+            },
+            {
+                "id": 24,
+                "category": "Nákup materiálu z EU",
+                "stem": "Jaké povinnosti z hlediska DPH má česká firma (odběratel) při nákupu materiálu od dodavatele ze země EU?",
+                "options": [
+                    "Zaplatí DPH přímo na účet celního úřadu v hotovosti bez možnosti uplatnit si nárok na odpočet DPH.",
+                    "Má povinnost přiznat a odvést DPH (349 / 343) a při obdržení faktury si uplatní odpočet DPH (343 / 349).",
+                    "Má povinnost účtovat DPH jako součást pořizovací ceny materiálu na účet 111 bez souvztažnosti s 343.",
+                    "DPH se v tomto případě vůbec nepočítá ani neúčtuje, protože dovoz z EU je od DPH zcela osvobozen."
+                ],
+                "correct": 1, // B
+                "explanation": "Při nákupu z EU vzniká povinnost přiznat a odvést DPH do 15. dne následujícího měsíce (349/343) a při doložení faktury uplatnit odpočet na vstupu (343/349), takže FÚ nic neodvádí.",
+                "citation": "Nákup materiálu ze zahraničí / Česká firma – odběratel / Vypočte DPH z přijaté dodávky – má povinnost ji přiznat a odvést FÚ (dodanění – do 15. dne následujícího měsíce) … 349 / 343 / Pokud dostane spolu s dodávkou materiálu i fakturu, uplatní si odpočet DPH na vstupu – FÚ nic neodvádí … 343 / 349"
+            },
+            {
+                "id": 25,
+                "category": "Nákup z třetích zemí - Celní hodnota",
+                "stem": "Z jakých položek se skládá Celní hodnota při dovozu materiálu ze země mimo Evropskou unii?",
+                "options": [
+                    "Skládá se z ceny pořízení materiálu, dopravného a pojistného (a dalších přímých nákladů na hranici).",
+                    "Skládá se pouze z fakturované ceny pořízení bez započtení nákladů na přepravu a pojištění.",
+                    "Skládá se ze základu DPH zvýšeného o stanovenou sazbu daně z přidané hodnoty v České republice.",
+                    "Skládá se výhradně ze samotné částky cla vypočtené celní správou podle celního sazebníku."
+                ],
+                "correct": 0, // A
+                "explanation": "Celní hodnota = cena pořízení materiálu + dopravné + pojistné.",
+                "citation": "Nákup materiálu ze země mimo EU / Celní hodnota = cena pořízení materiálu + dopravné + pojistné + …"
+            },
+            {
+                "id": 26,
+                "category": "Výpočet cla a DPH při dovozu mimo EU",
+                "stem": "Jak se vypočítá vyměřené Clo a jaký je Základ pro výpočet DPH při dovozu materiálu mimo EU?",
+                "options": [
+                    "Clo = celní hodnota / celní sazba; Základ pro výpočet DPH = cena pořízení zvýšená o dopravné.",
+                    "Clo = cena pořízení * DPH; Základ pro výpočet DPH = celní hodnota snížená o zaplacené clo.",
+                    "Clo = dopravné * pojistné; Základ pro výpočet DPH = celní hodnota dělená sazbou spotřební daně.",
+                    "Clo = celní hodnota * celní sazba; Základ pro výpočet DPH = celní hodnota + vyměřené clo."
+                ],
+                "correct": 3, // D
+                "explanation": "Clo = celní hodnota * celní sazba. Základ pro DPH = celní hodnota + clo.",
+                "citation": "Clo = celní hodnota * celní sazba (podle celního sazebníku) / Základ pro výpočet DPH = celní hodnota + clo (podle elektronického JSD od Celní správy) / DPH = základ pro výpočet DPH * sazba DPH"
+            },
+            {
+                "id": 27,
+                "category": "Podstata způsobu B evidence",
+                "stem": "Jak se v průběhu účetního období účtují nákupy materiálu v pořizovací ceně při použití způsobu B?",
+                "options": [
+                    "Účtují se v průběhu roku na pořizovací účet 111 a na konci každého měsíce se převádí na účet 112.",
+                    "Účtují se v průběhu roku na majetkový účet 112 a do nákladů se převádí až na základě výdejek.",
+                    "Účtují se v průběhu roku přímo na nákladový účet 501 – Spotřeba materiálu (neúčtuje se na 111 a 112).",
+                    "Účtují se v průběhu roku na účet 542 – Prodaný materiál a na konci roku se stornují zápisem na 642."
+                ],
+                "correct": 2, // C
+                "explanation": "U způsobu B se nákupy nakupovaného materiálu během roku účtují přímo do nákladů na účet 501.",
+                "citation": "Evidence materiálu – způsob B / Vyžaduje řádnou skladovou evidenci materiálu v průběhu účetního období (nepoužívají se majetkové účty 111 a 112) / PC nakupovaného materiálu se účtuje přímo na účet 501 – Spotřeba materiálu"
+            },
+            {
+                "id": 28,
+                "category": "Způsob B - Výpočet spotřeby",
+                "stem": "Jakým vzorcem se vypočítá celková spotřeba materiálu za účetní období při použití způsobu B?",
+                "options": [
+                    "Spotřeba materiálu = Konečný stav – Počáteční stav + tržby z prodeje nepotřebného materiálu.",
+                    "Spotřeba materiálu = Počáteční stav + nákupy v pořizovací ceně – Konečný stav podle skladní karty.",
+                    "Spotřeba materiálu = Nákupy v pořizovací ceně – Počáteční stav + manka nad normu zjištěná inventurou.",
+                    "Spotřeba materiálu = Počáteční stav * vnitropodniková sazba režie + přebytky materiálu na skladě."
+                ],
+                "correct": 1, // B
+                "explanation": "Spotřeba materiálu u způsobu B = Počáteční stav + nákupy – Konečný stav podle skladové karty.",
+                "citation": "Účet 112 – Materiál na skladě … obsahuje pouze počáteční a konečný stav zásob materiálu / Spotřeba materiálu = PS + nákupy v PC – KS podle skladní karty"
+            },
+            {
+                "id": 29,
+                "category": "Způsob B - Roční závěrkové operace",
+                "stem": "Jaké účetní zápisy se provádí na konci roku při účetní uzávěrce materiálu u způsobu B?",
+                "options": [
+                    "Převod PS materiálu do spotřeby: 501 / 112; Převod KS materiálu ze spotřeby na sklad: 112 / 501.",
+                    "Převod PS materiálu do spotřeby: 112 / 501; Převod KS materiálu ze spotřeby na sklad: 501 / 112.",
+                    "Převod PS materiálu do spotřeby: 501 / 701; Převod KS materiálu ze spotřeby na sklad: 702 / 112.",
+                    "Převod PS materiálu do spotřeby: 111 / 112; Převod KS materiálu ze spotřeby na sklad: 112 / 111."
+                ],
+                "correct": 0, // A
+                "explanation": "Na konci roku u způsobu B převádíme PS do spotřeby (501/112) a zapisujeme KS ze spotřeby na 112 (112/501).",
+                "citation": "Konec roku (účetní uzávěrka) / Převod PS do spotřeby 501 / 112 / Převod KS ze spotřeby na účet 112 podle skladní karty 112 / 501"
+            },
+            {
+                "id": 30,
+                "category": "Způsob B - Inventarizační rozdíly",
+                "stem": "Jak se u způsobu B účtují zjištěné inventarizační rozdíly (manko do normy, manko nad normu, přebytek)?",
+                "options": [
+                    "Manko do normy: 549 / 112; Manko nad normu: 501 / 112; Přebytek materiálu: 648 / 112.",
+                    "Manko do normy: 112 / 501; Manko nad normu: 112 / 549; Přebytek materiálu: 648 / 501.",
+                    "Manko do normy: 501 / 112; Manko nad normu: 549 / 112; Přebytek materiálu: 112 / 648.",
+                    "Manko do normy: 501 / 321; Manko nad normu: 549 / 321; Přebytek materiálu: 112 / 311."
+                ],
+                "correct": 2, // C
+                "explanation": "Manko do normy: 501/112, Manko nad normu: 549/112, Přebytek: 112/648.",
+                "citation": "Fyzická inventura / Manko do normy 501 / 112 / Manko nad normu 549 / 112 / Přebytek 112 / 648"
+            },
+            {
+                "id": 31,
+                "category": "Prodej materiálu - Faktura a úhrada",
+                "stem": "Jak účtujeme vystavenou fakturu za prodej přebytečného materiálu odběrateli a její následnou úhradu?",
+                "options": [
+                    "Vystavená faktura za materiál: 311 / 601 a 311 / 343 (DPH); Úhrada faktury na účet: 311 / 221.",
+                    "Vystavená faktura za materiál: 112 / 642 a 112 / 343 (DPH); Úhrada faktury na účet: 221 / 112.",
+                    "Vystavená faktura za materiál: 542 / 311 a 343 / 311 (DPH); Úhrada faktury na účet: 311 / 542.",
+                    "Vystavená faktura za materiál: 311 / 642 a 311 / 343 (DPH); Úhrada faktury na účet: 221 / 311."
+                ],
+                "correct": 3, // D
+                "explanation": "Tržba z prodeje materiálu se účtuje na výnosový účet 642: 311/642 (+ DPH 311/343). Úhrada FAV: 221/311.",
+                "citation": "Prodej přebytečného materiálu (plátce DPH) 311 / 642, 311 / 343 / Úhrada faktury vystavené 221 (211) / 311"
+            },
+            {
+                "id": 32,
+                "category": "Prodej materiálu - Úbytek ze skladu",
+                "stem": "Jakým účetním zápisem se účtuje úbytek prodaného materiálu ze skladu v jeho pořizovací ceně?",
+                "options": [
+                    "Úbytek prodaného materiálu ze skladu se účtuje na vrub účtu 501 a ve prospěch účtu 112.",
+                    "Úbytek prodaného materiálu ze skladu se účtuje na vrub účtu 542 a ve prospěch účtu 112.",
+                    "Úbytek prodaného materiálu ze skladu se účtuje na vrub účtu 642 a ve prospěch účtu 111.",
+                    "Úbytek prodaného materiálu ze skladu se účtuje na vrub účtu 549 a ve prospěch účtu 311."
+                ],
+                "correct": 1, // B
+                "explanation": "Úbytek prodaného materiálu představuje provozní náklad účtovaný zápisem 542 – Prodaný materiál / 112 – Materiál na skladě.",
+                "citation": "Úbytek prodaného materiálu ze skladu 542 / 112"
+            },
+            {
+                "id": 33,
+                "category": "Inventarizace - Pojem a rozdělení",
+                "stem": "Co je to inventarizace zásob podle zákona o účetnictví a jaké má základní druhy?",
+                "options": [
+                    "Zjištění shody účetního stavu se skutečným stavem; dělí se na řádnou a mimořádnou.",
+                    "Přepočet spotřeby materiálu podle koeficientu; dělí se na měsíční a čtvrtletní.",
+                    "Oceňování zásob reprodukční cenou znalce; dělí se na tuzemskou a zahraniční.",
+                    "Výpočet povinných daňových odpisů z majetku; dělí se na rovnoměrnou a zrychlenou."
+                ],
+                "correct": 0, // A
+                "explanation": "Inventarizace zjišťuje shodu účetního stavu se skutečností. Dělí se na řádnou (k uzávěrce) a mimořádnou.",
+                "citation": "Inventarizace zásob (zákon o účetnictví) / Zjištění shody stavu zásob v účetnictví se skutečným stavem / Řádná – ke dni sestavení účetní závěrky / Mimořádná – ke dni sestavení mimořádné účetní závěrky"
+            },
+            {
+                "id": 34,
+                "category": "Manko nad normu - Předpis a úhrada",
+                "stem": "Jak se účtuje manko nad normu, jeho předpis zaměstnanci k úhradě a následná úhrada srážkou ze mzdy?",
+                "options": [
+                    "Manko nad normu: 501 / 112; Předpis k úhradě: 331 / 648; Úhrada srážkou ze mzdy zaměstnance: 335 / 331.",
+                    "Manko nad normu: 542 / 112; Předpis k úhradě: 311 / 642; Úhrada srážkou ze mzdy zaměstnance: 221 / 311.",
+                    "Manko nad normu: 549 / 112; Předpis k úhradě: 335 / 648; Úhrada srážkou ze mzdy zaměstnance: 331 / 335.",
+                    "Manko nad normu: 559 / 191; Předpis k úhradě: 191 / 559; Úhrada srážkou ze mzdy zaměstnance: 211 / 191."
+                ],
+                "correct": 2, // C
+                "explanation": "Manko nad normu = 549/112, předpis pohledávky za zaměstnancem = 335/648, srážka ze mzdy = 331/335.",
+                "citation": "Manko / Provozní náklad 549 / 112 / Předpis manka k úhradě – provozní výnos 335 / 648 / Úhrada manka srážkou ze mzdy 331 / 335"
+            },
+            {
+                "id": 35,
+                "category": "Manko do normy - Charakteristika",
+                "stem": "Co způsobuje manko do normy a jakým účetním předpisem se tato přirozená ztráta účtuje?",
+                "options": [
+                    "Krádež materiálu neznámým pachatelem v noci; účtuje se na účet 549 – Manka a škody / 112.",
+                    "Přirozené úbytky (rozprach, odpařování, sesychání, stříhání); účtuje se jako spotřeba 501 / 112.",
+                    "Chybný přípočet na dodavatelské faktuře; účtuje se jako korekce tržeb na účet 642 / 112.",
+                    "Znehodnocení materiálu živelní pohromou; účtuje se na účet 559 – Tvorba opravných položek / 191."
+                ],
+                "correct": 1, // B
+                "explanation": "Manko do normy představuje přirozené úbytky (sesychání, odpar, rozprach) a účtuje se jako spotřeba materiálu 501/112.",
+                "citation": "Manko do normy / Úbytek materiálu z přirozených příčin – např. rozprach, odpařování, odpad při stříhání látky, sesychání … / Účtuje se jako spotřeba materiálu 501 / 112"
+            },
+            {
+                "id": 36,
+                "category": "Přebytek materiálu",
+                "stem": "Kdy vzniká přebytek materiálu při fyzické inventuře a na jaké účty se v účetnictví zachycuje?",
+                "options": [
+                    "Vzniká, když skutečný stav > účetní stav (nezaúčtovaný příjem); účtuje se na zápis 112 / 648.",
+                    "Vzniká, když skutečný stav < účetní stav (ztráta materiálu); účtuje se na zápis 549 / 112.",
+                    "Vzniká při zvýšení tržní ceny materiálu na burze; účtuje se na zápis 112 / 559.",
+                    "Vzniká při úhradě dodavatelské faktury po splatnosti; účtuje se na zápis 321 / 648."
+                ],
+                "correct": 0, // A
+                "explanation": "Přebytek znamená, že skutečnost je vyšší než účetnictví (např. opomenutý příjem). Účtuje se jako provozní výnos 112/648.",
+                "citation": "Přebytek / Skutečný stav zásob > účetní stav zásob / Materiál nebyl zaúčtován do příjmu / Provozní výnos 112 / 648"
+            },
+            {
+                "id": 37,
+                "category": "Škody a náhrada od pojišťovny",
+                "stem": "Jak se účtuje fyzické znehodnocení materiálu škodou a přiznaná náhrada škody od pojišťovny?",
+                "options": [
+                    "Fyzické znehodnocení škodou: 501 / 112; Nárok na náhradu škody od pojišťovny: 221 / 648.",
+                    "Fyzické znehodnocení škodou: 549 / 112; Nárok na náhradu škody od pojišťovny: 378 / 648.",
+                    "Fyzické znehodnocení škodou: 542 / 112; Nárok na náhradu škody od pojišťovny: 311 / 642.",
+                    "Fyzické znehodnocení škodou: 559 / 191; Nárok na náhradu škody od pojišťovny: 388 / 191."
+                ],
+                "correct": 1, // B
+                "explanation": "Znehodnocení škodou = 549/112. Předpis náhrady pojišťovny = 378 (Jiné pohledávky) / 648 (Ostatní provozní výnosy).",
+                "citation": "Škody na zásobách materiálu (havárie, krádež, živelní pohromy …) / Fyzické znehodnocení 549 / 112 / Náhrada škody od pojišťovny 378 / 648"
+            },
+            {
+                "id": 38,
+                "category": "Daňová účinnost mank a škod",
+                "stem": "V jakém rozsahu jsou manka a škody na materiálu daňově účinné a kdy platí výjimka plné uznatelnosti?",
+                "options": [
+                    "Vždy v plném rozsahu bez ohledu na výši náhrad od pojišťovny či vyjádření Policie České republiky.",
+                    "Obecně jsou zcela daňově neuznatelné; výjimkou jsou pouze přebytky materiálu zjištěné na skladě.",
+                    "Pouze do výše 10 % z celkového ročního obratu podniku bez ohledu na přirozené normy ztrát.",
+                    "Obecně do výše náhrad od pojišťovny; v plném rozsahu při živelních pohromách a neznámém pachateli."
+                ],
+                "correct": 3, // D
+                "explanation": "Daňově účinné jsou manka a škody do výše náhrad. V plné výši jsou daňově uznatelné u živelních pohrom a škod způsobených neznámým pachatelem (s potvrzením PČR).",
+                "citation": "Daňová účinnost mank a škod / Pouze do výše náhrad od pojišťovny / V plném rozsahu: škody v důsledku živelních pohrom, Škody způsobené neznámým pachatelem (potvrzení od policie)"
+            },
+            {
+                "id": 39,
+                "category": "Oceňování při inventarizaci - Opravná položka",
+                "stem": "Jak postupujeme, pokud je při inventarizaci reálná (tržní) hodnota materiálu nižší než jeho účetní hodnota?",
+                "options": [
+                    "Trvalé snížení se účtuje na 501 / 112; dočasné snížení se neúčtuje vůbec na základě zásady opatrnosti.",
+                    "Trvalé snížení se účtuje na 542 / 112; dočasné snížení tvorbou rezervního fondu na zápis 421 / 191.",
+                    "Trvalé snížení se účtuje na 549 / 112; dočasné snížení tvorbou opravné položky na zápis 559 / 191.",
+                    "Trvalé i dočasné snížení se účtují shodně do provozních výnosů podniku na účet 112 / 648."
+                ],
+                "correct": 2, // C
+                "explanation": "Při reálná hodnota < účetní hodnota: trvalé snížení = 549/112 (daňově neuznatelný náklad), dočasné snížení = tvorba opravné položky 559/191 (daňově neuznatelný náklad).",
+                "citation": "Reálná hodnota < účetní hodnota / Trvalé snížení hodnoty (daňově neuznatelný náklad) 549 / 112 / Dočasné snížení hodnoty (daňově neuznatelný náklad) Vytvoření opravné položky k materiálu 559 / 191"
+            },
+            {
+                "id": 40,
+                "category": "Účetní závěrka způsobu A - Uzavření 112",
+                "stem": "Jakým účetním zápisem se při účetní závěrce u způsobu A uzavírá účet 112 – Materiál na skladě?",
+                "options": [
+                    "Konečný stav účtu 112 se převádí na Konečný účet rozvažný účetním zápisem 702 / 112.",
+                    "Konečný stav účtu 112 se převádí na Účet zisků a ztrát účetním zápisem 710 / 112.",
+                    "Konečný stav účtu 112 se převádí na Počáteční účet rozvažný účetním zápisem 701 / 112.",
+                    "Konečný stav účtu 112 se převádí na účet Spotřeba materiálu účetním zápisem 501 / 112."
+                ],
+                "correct": 0, // A
+                "explanation": "Při uzavírání účtu 112 u způsobu A se jeho konečný stav převádí na účet 702 (Konečný účet rozvažný): 702/112.",
+                "citation": "Uzavření účtu 112 – materiál na skladě a zjištění jeho KS / Převod KS účtu 112 na účet 702 – konečný účet rozvážný 702 / 112"
+            }
+        ];
+
+        // --- APPLICATION STATE ---
+        let questions = [...rawQuestions];
+        let userAnswers = new Array(questions.length).fill(null); // stores index of chosen option or null
+        let currentQuestionIndex = 0; // 0..39 index in current order
+        let activeOrder = questions.map((_, i) => i); // default indices 0..39
+        let soundEnabled = true;
+        let filterOnlyErrors = false;
+
+        // --- WEB AUDIO API SOUND GENERATOR ---
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const now = ctx.currentTime;
+
+                if (type === 'click') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(300, now + 0.05);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.05);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'correct') {
+                    // Two-tone chime (E5 -> A5)
+                    [659.25, 880].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.1);
+                        osc.stop(now + idx * 0.1 + 0.25);
+                    });
+                } else if (type === 'wrong') {
+                    // Low buzz
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.linearRampToValueAtTime(120, now + 0.25);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'fanfare') {
+                    // Arpeggio C5 - E5 - G5 - C6
+                    const freqs = [523.25, 659.25, 783.99, 1046.50];
+                    freqs.forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                        gain.gain.setValueAtTime(0.25, now + idx * 0.12);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.4);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.12);
+                        osc.stop(now + idx * 0.12 + 0.4);
+                    });
+                }
+            } catch (e) {
+                console.error("Audio error:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('iconSoundOn').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('iconSoundOff').classList.toggle('hidden', soundEnabled);
+            document.getElementById('txtSound').textContent = soundEnabled ? "Zvuk Zap" : "Zvuk Vyp";
+            if (soundEnabled) playSound('click');
+        }
+
+        // --- CALCULATE GRADES & STATS ---
+        function calculateStats() {
+            let answered = 0;
+            let correct = 0;
+
+            userAnswers.forEach((ans, idx) => {
+                if (ans !== null) {
+                    answered++;
+                    if (ans === questions[idx].correct) {
+                        correct++;
+                    }
+                }
+            });
+
+            const total = questions.length;
+            const pct = answered > 0 ? (correct / total) * 100 : 0;
+            const progress = (answered / total) * 100;
+
+            // OA Grade Calculation based on total points (out of 40):
+            // 1: 90-100% (36-40)
+            // 2: 75-89% (30-35)
+            // 3: 60-74% (24-29)
+            // 4: 45-59% (18-23)
+            // 5: <45% (0-17)
+            let grade = 5;
+            let gradeLabel = "Nedostatečný";
+
+            if (pct >= 90) {
+                grade = 1;
+                gradeLabel = "Výborný";
+            } else if (pct >= 75) {
+                grade = 2;
+                gradeLabel = "Chvalitebný";
+            } else if (pct >= 60) {
+                grade = 3;
+                gradeLabel = "Dobrý";
+            } else if (pct >= 45) {
+                grade = 4;
+                gradeLabel = "Dostatečný";
+            }
+
+            return { answered, correct, total, pct, progress, grade, gradeLabel };
+        }
+
+        function updateDashboard() {
+            const stats = calculateStats();
+
+            document.getElementById('statAnswered').textContent = `${stats.answered} / ${stats.total}`;
+            document.getElementById('statAnsweredPct').textContent = `${Math.round(stats.progress)} %`;
+            
+            document.getElementById('statSuccess').textContent = `${stats.pct.toFixed(1)} %`;
+            document.getElementById('statCorrectCount').textContent = `${stats.correct} správně`;
+            
+            document.getElementById('statGrade').textContent = stats.grade;
+            document.getElementById('statGradeLabel').textContent = stats.gradeLabel;
+            
+            // Color grade indicator
+            const gradeEl = document.getElementById('statGradeLabel');
+            gradeEl.className = "text-xs font-semibold px-2 py-0.5 rounded-full ";
+            if (stats.grade === 1) gradeEl.classList.add('bg-emerald-500/10', 'text-emerald-400');
+            else if (stats.grade === 2) gradeEl.classList.add('bg-sky-500/10', 'text-sky-400');
+            else if (stats.grade === 3) gradeEl.classList.add('bg-indigo-500/10', 'text-indigo-400');
+            else if (stats.grade === 4) gradeEl.classList.add('bg-amber-500/10', 'text-amber-400');
+            else gradeEl.classList.add('bg-rose-500/10', 'text-rose-400');
+
+            document.getElementById('statProgressPct').textContent = `${Math.round(stats.progress)} %`;
+            document.getElementById('progressBar').style.width = `${stats.progress}%`;
+
+            // Update error count badge
+            let errorCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans !== null && ans !== questions[idx].correct) {
+                    errorCount++;
+                }
+            });
+            document.getElementById('txtFilterErrors').textContent = `Filtr chyb (${errorCount})`;
+        }
+
+        // --- RENDER QUESTION GRID ---
+        function renderGrid() {
+            const gridContainer = document.getElementById('questionGrid');
+            gridContainer.innerHTML = '';
+
+            activeOrder.forEach((qOriginalIdx, displayPos) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = qOriginalIdx + 1;
+
+                const ans = userAnswers[qOriginalIdx];
+                const isCurrent = (displayPos === currentQuestionIndex);
+
+                // Base style
+                let cls = "h-9 rounded-xl text-xs font-bold transition flex items-center justify-center relative border shadow-sm ";
+
+                if (ans === null) {
+                    cls += "bg-slate-800/80 border-slate-700/60 text-slate-300 hover:bg-slate-700 ";
+                } else if (ans === questions[qOriginalIdx].correct) {
+                    cls += "bg-emerald-500/20 border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/30 ";
+                } else {
+                    cls += "bg-rose-500/20 border-rose-500/50 text-rose-300 hover:bg-rose-500/30 ";
+                }
+
+                if (isCurrent) {
+                    cls += "ring-2 ring-sky-400 ring-offset-2 ring-offset-slate-950 font-extrabold text-white scale-105 z-10 ";
+                }
+
+                if (filterOnlyErrors && (ans === null || ans === questions[qOriginalIdx].correct)) {
+                    cls += "opacity-30 ";
+                }
+
+                btn.className = cls;
+                btn.onclick = () => {
+                    playSound('click');
+                    currentQuestionIndex = displayPos;
+                    renderQuestion();
+                    renderGrid();
+                };
+
+                gridContainer.appendChild(btn);
+            });
+        }
+
+        // --- RENDER CURRENT QUESTION ---
+        function renderQuestion() {
+            if (activeOrder.length === 0) return;
+
+            const qOriginalIdx = activeOrder[currentQuestionIndex];
+            const q = questions[qOriginalIdx];
+            const chosenAns = userAnswers[qOriginalIdx];
+
+            document.getElementById('lblCategory').textContent = q.category;
+            document.getElementById('lblQuestionNum').textContent = `Otázka ${qOriginalIdx + 1} z ${questions.length}`;
+            document.getElementById('lblQuestionStem').textContent = q.stem;
+            document.getElementById('lblNavCounter').textContent = `${currentQuestionIndex + 1} / ${activeOrder.length}`;
+
+            // Render Options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, optIdx) => {
+                const optBtn = document.createElement('button');
+                optBtn.type = 'button';
+
+                let btnCls = "w-full text-left p-3.5 md:p-4 rounded-xl border transition-all duration-200 flex items-start gap-3 text-xs md:text-sm leading-relaxed font-medium ";
+
+                if (chosenAns === null) {
+                    btnCls += "bg-slate-800/60 border-slate-700/80 text-slate-200 hover:bg-slate-700/80 hover:border-slate-500 active:scale-[0.99] ";
+                } else {
+                    // Question answered: show status
+                    if (optIdx === q.correct) {
+                        btnCls += "bg-emerald-500/20 border-emerald-500/60 text-emerald-200 font-semibold ring-1 ring-emerald-500/30 ";
+                    } else if (optIdx === chosenAns) {
+                        btnCls += "bg-rose-500/20 border-rose-500/60 text-rose-200 font-semibold ring-1 ring-rose-500/30 ";
+                    } else {
+                        btnCls += "bg-slate-900/40 border-slate-800 text-slate-500 opacity-60 cursor-default ";
+                    }
+                }
+
+                optBtn.className = btnCls;
+
+                // Letter Badge (A, B, C, D)
+                let badgeCls = "w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 border ";
+                if (chosenAns === null) {
+                    badgeCls += "bg-slate-700 border-slate-600 text-slate-200";
+                } else if (optIdx === q.correct) {
+                    badgeCls += "bg-emerald-500 text-slate-950 border-emerald-400 font-extrabold";
+                } else if (optIdx === chosenAns) {
+                    badgeCls += "bg-rose-500 text-white border-rose-400 font-extrabold";
+                } else {
+                    badgeCls += "bg-slate-800 border-slate-700 text-slate-600";
+                }
+
+                optBtn.innerHTML = `
+                    <span class="${badgeCls}">${optionLetters[optIdx]}</span>
+                    <span class="flex-grow">${optText}</span>
+                `;
+
+                optBtn.onclick = () => {
+                    if (chosenAns === null) {
+                        selectAnswer(qOriginalIdx, optIdx);
+                    }
+                };
+
+                optionsContainer.appendChild(optBtn);
+            });
+
+            // Render Feedback Box
+            const feedbackBox = document.getElementById('feedbackBox');
+            if (chosenAns !== null) {
+                const isCorrect = (chosenAns === q.correct);
+
+                feedbackBox.classList.remove('hidden');
+                if (isCorrect) {
+                    feedbackBox.className = "mt-6 p-4 rounded-xl border bg-emerald-500/10 border-emerald-500/30 text-emerald-300";
+                    document.getElementById('feedbackIcon').className = "p-1.5 rounded-lg flex-shrink-0 mt-0.5 bg-emerald-500/20 text-emerald-400";
+                    document.getElementById('feedbackIcon').innerHTML = `
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>`;
+                    document.getElementById('feedbackTitle').textContent = "Správně!";
+                } else {
+                    feedbackBox.className = "mt-6 p-4 rounded-xl border bg-rose-500/10 border-rose-500/30 text-rose-300";
+                    document.getElementById('feedbackIcon').className = "p-1.5 rounded-lg flex-shrink-0 mt-0.5 bg-rose-500/20 text-rose-400";
+                    document.getElementById('feedbackIcon').innerHTML = `
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>`;
+                    document.getElementById('feedbackTitle').textContent = `Nesprávně (Správná odpověď: ${optionLetters[q.correct]})`;
+                }
+
+                document.getElementById('feedbackExplanation').textContent = q.explanation;
+                document.getElementById('feedbackCitation').textContent = `"${q.citation}"`;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Update nav buttons
+            document.getElementById('btnPrev').disabled = (currentQuestionIndex === 0);
+            document.getElementById('btnNext').disabled = (currentQuestionIndex === activeOrder.length - 1);
+        }
+
+        // --- SELECT ANSWER ---
+        function selectAnswer(qOriginalIdx, optIdx) {
+            userAnswers[qOriginalIdx] = optIdx;
+
+            const isCorrect = (optIdx === questions[qOriginalIdx].correct);
+            playSound(isCorrect ? 'correct' : 'wrong');
+
+            updateDashboard();
+            renderQuestion();
+            renderGrid();
+        }
+
+        // --- NAVIGATION ---
+        function navigateQuestion(delta) {
+            const newPos = currentQuestionIndex + delta;
+            if (newPos >= 0 && newPos < activeOrder.length) {
+                playSound('click');
+                currentQuestionIndex = newPos;
+                renderQuestion();
+                renderGrid();
+            }
+        }
+
+        // --- ACTION BUTTONS ---
+        function restartTest() {
+            playSound('click');
+            if (confirm("Opravdu chcete restartovat celý test? Všechny vaše odpovědi budou smazány.")) {
+                userAnswers.fill(null);
+                currentQuestionIndex = 0;
+                filterOnlyErrors = false;
+                document.getElementById('btnFilterErrors').classList.remove('bg-rose-500/20', 'border-rose-500');
+                updateDashboard();
+                renderQuestion();
+                renderGrid();
+            }
+        }
+
+        function shuffleQuestions() {
+            playSound('click');
+            // Shuffle array using Fisher-Yates
+            for (let i = activeOrder.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [activeOrder[i], activeOrder[j]] = [activeOrder[j], activeOrder[i]];
+            }
+            currentQuestionIndex = 0;
+            renderQuestion();
+            renderGrid();
+        }
+
+        function toggleFilterErrors() {
+            playSound('click');
+            
+            let errorCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans !== null && ans !== questions[idx].correct) {
+                    errorCount++;
+                }
+            });
+
+            if (errorCount === 0 && !filterOnlyErrors) {
+                alert("Zatím nemáte žádné chybně zodpovězené otázky k procvičení.");
+                return;
+            }
+
+            filterOnlyErrors = !filterOnlyErrors;
+            const btn = document.getElementById('btnFilterErrors');
+            if (filterOnlyErrors) {
+                btn.classList.add('bg-rose-500/20', 'border-rose-500/60', 'text-rose-300');
+            } else {
+                btn.classList.remove('bg-rose-500/20', 'border-rose-500/60', 'text-rose-300');
+            }
+
+            currentQuestionIndex = 0;
+            renderQuestion();
+            renderGrid();
+        }
+
+        // --- MODALS ---
+        function toggleGradingModal() {
+            playSound('click');
+            document.getElementById('modalGrading').classList.toggle('hidden');
+        }
+
+        function finishTest() {
+            const stats = calculateStats();
+
+            if (stats.answered < stats.total) {
+                if (!confirm(`Máte zodpovězeno pouze ${stats.answered} z ${stats.total} otázek. Chcete přesto test vyhodnotit?`)) {
+                    return;
+                }
+            }
+
+            if (stats.grade <= 2) {
+                playSound('fanfare');
+            } else {
+                playSound('click');
+            }
+
+            const iconEl = document.getElementById('evalIcon');
+            const titleEl = document.getElementById('evalTitle');
+            const subtitleEl = document.getElementById('evalSubtitle');
+
+            if (stats.grade === 1) {
+                iconEl.className = "w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+                iconEl.innerHTML = `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                titleEl.textContent = "Výborný výsledek!";
+                subtitleEl.textContent = "Skvělá práce! Prokázal/a jste vynikající znalosti účetní evidence zásob materiálu.";
+            } else if (stats.grade <= 3) {
+                iconEl.className = "w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4 bg-sky-500/20 text-sky-400 border border-sky-500/30";
+                iconEl.innerHTML = `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                titleEl.textContent = "Dobrá práce!";
+                subtitleEl.textContent = "Testem jste úspěšně prošel/prošla. Pro ještě lepší známku si doporučujeme projít chyby.";
+            } else {
+                iconEl.className = "w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4 bg-amber-500/20 text-amber-400 border border-amber-500/30";
+                iconEl.innerHTML = `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+                titleEl.textContent = "Je třeba ještě procvičovat";
+                subtitleEl.textContent = "Doporučujeme znovu prostudovat výukový materiál a využít filtr chyb.";
+            }
+
+            document.getElementById('evalScore').textContent = `${stats.correct} / ${stats.total}`;
+            document.getElementById('evalPct').textContent = `${stats.pct.toFixed(1)} %`;
+            document.getElementById('evalGrade').textContent = stats.grade;
+
+            updatePrintProtocol();
+            document.getElementById('modalEvaluation').classList.remove('hidden');
+        }
+
+        function closeEvaluationModal() {
+            playSound('click');
+            document.getElementById('modalEvaluation').classList.add('hidden');
+        }
+
+        // --- UPDATE PRINT PROTOCOL ---
+        function updatePrintProtocol() {
+            const stats = calculateStats();
+            const now = new Date();
+            const dateStr = `${now.getDate()}.${now.getMonth() + 1}.${now.getFullYear()}`;
+
+            document.getElementById('printDate').textContent = dateStr;
+            document.getElementById('printTotalScore').textContent = `${stats.correct} / ${stats.total}`;
+            document.getElementById('printSuccessPct').textContent = `${stats.pct.toFixed(1)} %`;
+            document.getElementById('printFinalGrade').textContent = stats.grade;
+
+            const tableBody = document.getElementById('printTableBody');
+            tableBody.innerHTML = '';
+
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            questions.forEach((q, idx) => {
+                const tr = document.createElement('tr');
+
+                const userAns = userAnswers[idx];
+                const isCorrect = (userAns === q.correct);
+
+                const userAnsText = userAns !== null ? `${optionLetters[userAns]}` : "Nezodpovězeno";
+                const correctAnsText = `${optionLetters[q.correct]}`;
+
+                tr.innerHTML = `
+                    <td class="font-bold text-center">${idx + 1}</td>
+                    <td>${q.category}</td>
+                    <td>${userAnsText}</td>
+                    <td>${correctAnsText}</td>
+                    <td class="text-center font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                        ${userAns === null ? '-' : (isCorrect ? 'ANO' : 'NE')}
+                    </td>
+                `;
+
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // --- KEYBOARD NAVIGATION SUPPORT ---
+        window.addEventListener('keydown', (e) => {
+            // Ignore when typing in input fields
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+            const key = e.key.toUpperCase();
+            const qOriginalIdx = activeOrder[currentQuestionIndex];
+
+            if (key === 'ARROWLEFT') {
+                navigateQuestion(-1);
+            } else if (key === 'ARROWRIGHT') {
+                navigateQuestion(1);
+            } else if (['A', 'B', 'C', 'D', '1', '2', '3', '4'].includes(key)) {
+                let optIdx = -1;
+                if (key === 'A' || key === '1') optIdx = 0;
+                if (key === 'B' || key === '2') optIdx = 1;
+                if (key === 'C' || key === '3') optIdx = 2;
+                if (key === 'D' || key === '4') optIdx = 3;
+
+                if (optIdx !== -1 && userAnswers[qOriginalIdx] === null) {
+                    selectAnswer(qOriginalIdx, optIdx);
+                }
+            }
+        });
+
+        // Window print listener to prepare report before print dialog
+        window.onbeforeprint = function() {
+            updatePrintProtocol();
+        };
+
+        // --- INIT APP ---
+        window.onload = function() {
+            updateDashboard();
+            renderQuestion();
+            renderGrid();
+        };
+    </script>
+</body>
+</html>
